@@ -132,6 +132,15 @@ function render(){const term=searchEl.value.trim().toLowerCase();const filtered=
 async function loadMatches(){if(loading)return;loading=true;refreshBtn.disabled=true;refreshBtn.textContent='Loading…';try{allMatches=await fetchMatches();render();statusEl.innerHTML='<span class="dot"></span>Match feed connected';updatedEl.textContent='Last updated: '+new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short'}).format(new Date())+' · Automatic refresh every 60 seconds.';}catch(error){console.error('Match API error:',error);statusEl.textContent='Match feed unavailable';if(!allMatches.length)listEl.innerHTML='<div class="error">The match schedule could not be loaded. Please try again shortly.</div>';}finally{loading=false;refreshBtn.disabled=false;refreshBtn.textContent='↻  Refresh';}}
 searchEl.addEventListener('input',render);refreshBtn.addEventListener('click',loadMatches);document.getElementById('year').textContent=new Date().getFullYear();loadMatches();setInterval(loadMatches,REFRESH_MS);
 </script>
+
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<script type="text/javascript">
+    aclib.runAutoTag({
+        zoneId: 'grdln0hvqw',
+    });
+</script>
+
+  
 <!-- ============ HISTATS TRACKING ============ -->
 <script type="text/javascript">var _Hasync= _Hasync|| [];
 _Hasync.push(['Histats.start', '1,4857281,4,0,0,0,00010000']);
