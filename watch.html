@@ -146,6 +146,14 @@ function renderRelated(){const related=allMatches.filter(m=>String(m.id)!==Strin
 async function loadWatch(){if(loading)return;loading=true;refreshBtn.disabled=true;refreshBtn.textContent='Loading…';try{if(!matchId){showMessage('No match ID was provided. Please choose a fixture from the match schedule.');statusEl.textContent='Match ID missing';return;}allMatches=await fetchMatches();const found=allMatches.find(m=>String(m.id)===String(matchId));if(!found){if(!currentMatch)showMessage('This fixture could not be found in the latest match feed. Return to the main schedule and select another match.');statusEl.textContent='Match not found';return;}renderMatch(found);renderRelated();}catch(error){console.error('Match API error:',error);if(!currentMatch)showMessage('Match details could not be loaded. Please try again shortly.');statusEl.textContent='Match feed unavailable';}finally{loading=false;refreshBtn.disabled=false;refreshBtn.textContent='↻  Refresh Match';}}
 refreshBtn.addEventListener('click',loadWatch);document.getElementById('year').textContent=new Date().getFullYear();loadWatch();setInterval(loadWatch,REFRESH_MS);
 </script>
+
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<script type="text/javascript">
+    aclib.runAutoTag({
+        zoneId: 'grdln0hvqw',
+    });
+</script>
+  
 <!-- ============ HISTATS TRACKING ============ -->
 <script type="text/javascript">var _Hasync= _Hasync|| [];
 _Hasync.push(['Histats.start', '1,4857281,4,0,0,0,00010000']);
